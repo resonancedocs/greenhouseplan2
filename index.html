@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing & Communications Plan — Greenhouse Church Marketing Plan</title>
+  <style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:      #F4EFE3;
+    --cream-dark: #EAE3D2;
+    --sage:       #8FA888;
+    --sage-light: #B8CEBA;
+    --sage-dark:  #5A7A5A;
+    --navy:       #0D1B2A;
+    --navy-mid:   #1A2E3F;
+    --text:       #1C1C1C;
+    --text-mid:   #5A5A5A;
+    --white:      #FAFAF6;
+    --accent:     #C4A882;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  .site-nav {
+    background: var(--navy);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--sage-dark);
+  }
+
+  .nav-wordmark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-wordmark .arrow { color: var(--sage); font-size: 20px; }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 3px;
+    transition: color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--white);
+    background: rgba(143,168,136,0.2);
+  }
+  .nav-links a.active { color: var(--sage-light); }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    background: var(--navy);
+    padding: 72px 48px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(143,168,136,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .page-header .section-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .page-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 5vw, 64px);
+    color: var(--white);
+    line-height: 1.1;
+    max-width: 800px;
+  }
+  .page-header .subtitle {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 14px;
+    max-width: 600px;
+    font-weight: 300;
+  }
+  .header-rule {
+    height: 2px;
+    background: linear-gradient(90deg, var(--sage) 0%, transparent 60%);
+    margin-top: 40px;
+  }
+
+  /* ── CONTENT AREA ── */
+  .content-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 48px 80px;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: var(--navy);
+    margin: 48px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin: 32px 0 10px;
+  }
+  p { margin-bottom: 16px; color: var(--text); font-weight: 300; font-size: 15.5px; }
+  p:last-child { margin-bottom: 0; }
+  strong { font-weight: 500; color: var(--text); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .callout::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--sage);
+  }
+  .callout p { color: rgba(255,255,255,0.85); margin-bottom: 0; font-size: 15px; line-height: 1.7; }
+  .callout strong { color: var(--sage-light); }
+
+  .callout-green {
+    background: var(--sage-dark);
+  }
+
+  /* ── DATA TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  .data-table th {
+    background: var(--navy);
+    color: var(--sage-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--cream-dark);
+    color: var(--text);
+    font-weight: 300;
+    font-size: 14px;
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: rgba(143,168,136,0.07); }
+  .data-table tr:hover td { background: rgba(143,168,136,0.13); }
+
+  /* ── METRIC CARDS ── */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .metric-card {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 20px 22px;
+    border-top: 3px solid var(--sage);
+  }
+  .metric-card .label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 6px;
+  }
+  .metric-card .value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .metric-card .sub {
+    font-size: 12px;
+    color: var(--text-mid);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* ── PHASE BLOCK ── */
+  .phase-block {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin: 20px 0;
+  }
+  .phase-block h3 { margin-top: 0; }
+
+  /* ── SECTION CARDS (homepage) ── */
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+    background: var(--cream-dark);
+  }
+  .section-card {
+    background: var(--white);
+    padding: 36px 32px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--sage);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+    transform-origin: left;
+  }
+  .section-card:hover { background: var(--cream); }
+  .section-card:hover::after { transform: scaleX(1); }
+  .section-card .num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--sage-dark);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .section-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    text-transform: none;
+    letter-spacing: 0;
+    margin: 0 0 10px;
+    line-height: 1.3;
+  }
+  .section-card p {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .section-card .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+  }
+
+  /* ── HOMEPAGE HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 100px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: radial-gradient(ellipse at 80% 50%, rgba(143,168,136,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(42px, 6vw, 80px);
+    color: var(--white);
+    line-height: 1.05;
+    max-width: 760px;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--sage-light); font-style: italic; }
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 52px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat .val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  .summary-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 72px 48px 0;
+  }
+  .summary-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 16px;
+  }
+  .summary-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--navy);
+    border: none;
+    padding: 0;
+    margin: 0 0 20px;
+    line-height: 1.2;
+  }
+  .summary-section .lead {
+    font-size: 16px;
+    color: var(--text-mid);
+    max-width: 720px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+
+  /* ── PAGE NAV FOOTER ── */
+  .page-footer-nav {
+    background: var(--navy);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 80px;
+  }
+  .page-footer-nav a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .page-footer-nav a:hover { color: var(--sage-light); }
+  .page-footer-nav .center-link {
+    color: var(--sage);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    font-size: 14px;
+  }
+
+  /* ── TAG CHIPS ── */
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .tag {
+    background: rgba(143,168,136,0.15);
+    color: var(--sage-dark);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+
+  /* ── TWO-COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 24px 0; }
+  .two-col-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 24px 0; }
+
+  .info-block {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .info-block h3 { margin-top: 0; }
+
+  @media (max-width: 900px) {
+    .site-nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero, .page-header { padding: 60px 24px 48px; }
+    .content-wrap, .summary-section { padding: 40px 24px; }
+    .section-grid { grid-template-columns: 1fr 1fr; }
+    .two-col, .two-col-3 { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .page-footer-nav { padding: 24px; flex-wrap: wrap; gap: 12px; }
+  }
+  @media (max-width: 600px) {
+    .section-grid { grid-template-columns: 1fr; }
+  }
+
+
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a href="index.html" class="nav-wordmark">
+      <span>GREEN<span class="arrow">&#x276F;</span>HOUSE</span>
+    </a>
+    <ul class="nav-links"><li><a href="section-01.html">01 — Foundation</a></li><li><a href="section-02.html">02 — Brand</a></li><li><a href="section-03.html">03 — Attract</a></li><li><a href="section-04.html">04 — Events</a></li><li><a href="section-05.html">05 — Assimilation</a></li><li><a href="section-06.html">06 — Communications</a></li><li><a href="section-07.html">07 — Data</a></li><li><a href="section-08.html">08 — Roadmap</a></li><li><a href="section-09.html">09 — KPIs</a></li></ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Marketing &amp; Communications Plan</div>
+    <h1>A plan to grow from<br><em>2,050 to 3,000</em><br>weekly attendees.</h1>
+    <p class="hero-desc">A comprehensive strategy built on brand clarity, community presence, strategic events, integrated communications, and a congregation empowered to invite.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="val">3,000</div><div class="lbl">Attendance Target (2027)</div></div>
+      <div class="hero-stat"><div class="val">9</div><div class="lbl">Strategic Sections</div></div>
+      <div class="hero-stat"><div class="val">$15K</div><div class="lbl">Annual Marketing Budget</div></div>
+      <div class="hero-stat"><div class="val">12 mo.</div><div class="lbl">Implementation Window</div></div>
+    </div>
+  </section>
+
+  <div class="summary-section">
+    <div class="summary-label">Plan Overview</div>
+    <h2>The operational blueprint for Greenhouse's next two years.</h2>
+    <p class="lead">This plan defines how Greenhouse will attract, engage, and retain people at every stage of their journey — from first impression on social media, to a first visit, through Activate, into a microchurch, and ultimately into full participation in the life and mission of the church.</p>
+    <p class="lead">It integrates four foundational documents — the Neighborhood Navigator, Communications Audit, Brand Book, and Ministry Journey Map — and translates them into clear priorities, defined systems, coordinated communication, and measurable outcomes.</p>
+    <p class="lead">The flywheel is simple: <strong>Attract → Engage → Delight</strong>. Each stage fuels the next. The congregation's delight generates advocacy, which powers attraction, which feeds engagement. This plan is designed to get it moving.</p>
+  </div>
+
+  <div class="summary-section">
+    <div class="summary-label">Navigate the Plan</div>
+    <div class="section-grid">
+    <a href="section-01.html" class="section-card">
+      <span class="num">Section 01</span>
+      <h3>Foundation</h3>
+      <p>Purpose, current state, growth goals, and the strategic framework that drives everything.</p>
+      <span class="arrow-link">Read Section &#8594;</span>
+    </a>
+    <a href="section-02.html" class="section-card">
+      <span class="num">Section 02</span>
+      <h3>Brand Foundation</h3>
+      <p>Target audience, brand positioning, voice & language system, and visual identity.</p>
+      <span class="arrow-link">Read Section &#8594;</span>
+    </a>
+    <a href="section-03.html" class="section-card">
+      <span class="num">Section 03</span>
+      <h3>Marketing: Attract</h3>
+      <p>Awareness ecosystem, $15K digital marketing budget, social media, and word-of-mouth strategy.</p>
+      <span class="arrow-link">Read Section &#8594;</span>
+    </a>
+    <a href="section-04.html" class="section-card">
+      <span class="num">Section 04</span>
+      <h3>Event Strategy</h3>
+      <p>Tier 1–4 event framework, communication timelines, and the full event calendar.</p>
+      <span class="arrow-link">Read Section &#8594;</span>
+    </a>
+    <a href="section-05.html" class="section-card">
+      <span class="num">Section 05</span>
+      <h3>Assimilation: Engage</h3>
+      <p>First visit to Activate, follow-up systems, and expanding community beyond Sunday.</p>
+      <span class="arrow-link">Read Section &#8594;</span>
+    </a>
+    <a href="section-06.html" class="section-card">
+      <span class="num">Section 06</span>
+      <h3>Communications</h3>
+      <p>Weekly newsletters, ministry newsletters, blog strategy, and the Greenhouse Guide.</p>
+      <span class="arrow-link">Read Section &#8594;</span>
+    </a>
+    <a href="section-07.html" class="section-card">
+      <span class="num">Section 07</span>
+      <h3>Data & Integration</h3>
+      <p>PushPay + ChMS integration, engagement scoring, drift detection, and the giving pipeline.</p>
+      <span class="arrow-link">Read Section &#8594;</span>
+    </a>
+    <a href="section-08.html" class="section-card">
+      <span class="num">Section 08</span>
+      <h3>Implementation Roadmap</h3>
+      <p>Three phases over 12 months — foundation, momentum, and acceleration.</p>
+      <span class="arrow-link">Read Section &#8594;</span>
+    </a>
+    <a href="section-09.html" class="section-card">
+      <span class="num">Section 09</span>
+      <h3>Measurement & KPIs</h3>
+      <p>Growth, communications, event, and retention metrics with year-over-year targets.</p>
+      <span class="arrow-link">Read Section &#8594;</span>
+    </a>
+    </div>
+  </div>
+
+  <div style="height: 80px; background: var(--cream);"></div>
+
+  <footer style="background: var(--navy); padding: 32px 48px; text-align: center;">
+    <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: 0.2em; color: rgba(255,255,255,0.25); text-transform: uppercase;">Prepared by Resonance LLC · For Internal Use Only</div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section 02 — Brand Foundation — Greenhouse Church Marketing Plan</title>
+  <style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:      #F4EFE3;
+    --cream-dark: #EAE3D2;
+    --sage:       #8FA888;
+    --sage-light: #B8CEBA;
+    --sage-dark:  #5A7A5A;
+    --navy:       #0D1B2A;
+    --navy-mid:   #1A2E3F;
+    --text:       #1C1C1C;
+    --text-mid:   #5A5A5A;
+    --white:      #FAFAF6;
+    --accent:     #C4A882;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  .site-nav {
+    background: var(--navy);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--sage-dark);
+  }
+
+  .nav-wordmark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-wordmark .arrow { color: var(--sage); font-size: 20px; }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 3px;
+    transition: color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--white);
+    background: rgba(143,168,136,0.2);
+  }
+  .nav-links a.active { color: var(--sage-light); }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    background: var(--navy);
+    padding: 72px 48px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(143,168,136,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .page-header .section-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .page-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 5vw, 64px);
+    color: var(--white);
+    line-height: 1.1;
+    max-width: 800px;
+  }
+  .page-header .subtitle {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 14px;
+    max-width: 600px;
+    font-weight: 300;
+  }
+  .header-rule {
+    height: 2px;
+    background: linear-gradient(90deg, var(--sage) 0%, transparent 60%);
+    margin-top: 40px;
+  }
+
+  /* ── CONTENT AREA ── */
+  .content-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 48px 80px;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: var(--navy);
+    margin: 48px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin: 32px 0 10px;
+  }
+  p { margin-bottom: 16px; color: var(--text); font-weight: 300; font-size: 15.5px; }
+  p:last-child { margin-bottom: 0; }
+  strong { font-weight: 500; color: var(--text); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .callout::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--sage);
+  }
+  .callout p { color: rgba(255,255,255,0.85); margin-bottom: 0; font-size: 15px; line-height: 1.7; }
+  .callout strong { color: var(--sage-light); }
+
+  .callout-green {
+    background: var(--sage-dark);
+  }
+
+  /* ── DATA TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  .data-table th {
+    background: var(--navy);
+    color: var(--sage-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--cream-dark);
+    color: var(--text);
+    font-weight: 300;
+    font-size: 14px;
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: rgba(143,168,136,0.07); }
+  .data-table tr:hover td { background: rgba(143,168,136,0.13); }
+
+  /* ── METRIC CARDS ── */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .metric-card {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 20px 22px;
+    border-top: 3px solid var(--sage);
+  }
+  .metric-card .label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 6px;
+  }
+  .metric-card .value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .metric-card .sub {
+    font-size: 12px;
+    color: var(--text-mid);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* ── PHASE BLOCK ── */
+  .phase-block {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin: 20px 0;
+  }
+  .phase-block h3 { margin-top: 0; }
+
+  /* ── SECTION CARDS (homepage) ── */
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+    background: var(--cream-dark);
+  }
+  .section-card {
+    background: var(--white);
+    padding: 36px 32px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--sage);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+    transform-origin: left;
+  }
+  .section-card:hover { background: var(--cream); }
+  .section-card:hover::after { transform: scaleX(1); }
+  .section-card .num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--sage-dark);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .section-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    text-transform: none;
+    letter-spacing: 0;
+    margin: 0 0 10px;
+    line-height: 1.3;
+  }
+  .section-card p {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .section-card .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+  }
+
+  /* ── HOMEPAGE HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 100px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: radial-gradient(ellipse at 80% 50%, rgba(143,168,136,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(42px, 6vw, 80px);
+    color: var(--white);
+    line-height: 1.05;
+    max-width: 760px;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--sage-light); font-style: italic; }
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 52px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat .val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  .summary-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 72px 48px 0;
+  }
+  .summary-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 16px;
+  }
+  .summary-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--navy);
+    border: none;
+    padding: 0;
+    margin: 0 0 20px;
+    line-height: 1.2;
+  }
+  .summary-section .lead {
+    font-size: 16px;
+    color: var(--text-mid);
+    max-width: 720px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+
+  /* ── PAGE NAV FOOTER ── */
+  .page-footer-nav {
+    background: var(--navy);
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 80px;
+  }
+  .page-footer-nav a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .page-footer-nav a:hover { color: var(--sage-light); }
+  .page-footer-nav .center-link {
+    color: var(--sage);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    font-size: 14px;
+  }
+
+  /* ── TAG CHIPS ── */
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .tag {
+    background: rgba(143,168,136,0.15);
+    color: var(--sage-dark);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+
+  /* ── TWO-COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 24px 0; }
+  .two-col-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 24px 0; }
+
+  .info-block {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .info-block h3 { margin-top: 0; }
+
+  @media (max-width: 900px) {
+    .site-nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero, .page-header { padding: 60px 24px 48px; }
+    .content-wrap, .summary-section { padding: 40px 24px; }
+    .section-grid { grid-template-columns: 1fr 1fr; }
+    .two-col, .two-col-3 { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .page-footer-nav { padding: 24px; flex-wrap: wrap; gap: 12px; }
+  }
+  @media (max-width: 600px) {
+    .section-grid { grid-template-columns: 1fr; }
+  }
+
+
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a href="index.html" class="nav-wordmark">
+      <span>GREEN<span class="arrow">&#x276F;</span>HOUSE</span>
+    </a>
+    <ul class="nav-links"><li><a href="section-01.html">01 — Foundation</a></li><li><a href="section-02.html" class="active">02 — Brand</a></li><li><a href="section-03.html">03 — Attract</a></li><li><a href="section-04.html">04 — Events</a></li><li><a href="section-05.html">05 — Assimilation</a></li><li><a href="section-06.html">06 — Communications</a></li><li><a href="section-07.html">07 — Data</a></li><li><a href="section-08.html">08 — Roadmap</a></li><li><a href="section-09.html">09 — KPIs</a></li></ul>
+  </nav>
+
+  <header class="page-header">
+    <span class="section-number">Section 02</span>
+    <h1>Brand Foundation</h1>
+    <p class="subtitle">Target audience, brand positioning, voice &amp; language system, visual brand</p>
+    <div class="header-rule"></div>
+  </header>
+
+  <div class="content-wrap">
+    <p>Brand is not just a logo. It is the sum of every impression Greenhouse makes — the visual identity, the language, the experience of walking through the door, the quality of the Sunday gathering, the tone of a staff interaction. Every element either builds trust or erodes it.</p>
+
+    <h2>2.1 — Who We're Talking To: Gainesville Grace</h2>
+    <div class="callout">
+      <p><strong>Your One</strong> is the single most influential individual within the Key Persona. Grace represents the people most likely to help Greenhouse grow. She values integrity over image, experience over theory, depth over noise, and people over systems. She is drawn to Jesus but wary of organized religion. She wants to belong before she has to believe.</p>
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Attribute</th><th>Profile</th></tr></thead>
+      <tbody>
+        <tr><td>Age</td><td>32–44</td></tr>
+        <tr><td>Household Income</td><td>$110,000–$210,000</td></tr>
+        <tr><td>Relationship Status</td><td>Married</td></tr>
+        <tr><td>Children</td><td>1–2 (elementary age or younger)</td></tr>
+        <tr><td>Education</td><td>Bachelor's degree or higher</td></tr>
+        <tr><td>Occupation</td><td>Healthcare, tech, education, management, finance</td></tr>
+        <tr><td>Time in Area</td><td>5–10 years</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Secondary Personas</h3>
+    <div class="two-col">
+      <div class="info-block">
+        <h3>College Students</h3>
+        <p>54,000+ within 20 minutes of campus. Wary of anything forced or fake. Drawn to belonging, purpose, and authentic community. Events and peer relationships open the door before Sunday service.</p>
+      </div>
+      <div class="info-block">
+        <h3>Gainesville Greg</h3>
+        <p>Grace's skeptical husband. Doesn't actively seek church. Open if his wife is enthusiastic. Men's events, sports, practical content, and action-oriented experiences reach him.</p>
+      </div>
+    </div>
+
+    <h2>2.2 — Brand Positioning</h2>
+    <p>Greenhouse's advantage is that it feels <strong>real</strong>. In a church landscape shaped by performance and polish, genuineness is the differentiator.</p>
+
+    <table class="data-table">
+      <thead><tr><th>What GH Is NOT Promoting</th><th>What GH IS</th></tr></thead>
+      <tbody>
+        <tr><td>The biggest church in Gainesville</td><td>The most genuine church in Gainesville</td></tr>
+        <tr><td>A performance-driven production</td><td>A community where real people belong</td></tr>
+        <tr><td>Just a place you attend</td><td>A family you join</td></tr>
+        <tr><td>Insider-language driven</td><td>Accessible to skeptics and seekers</td></tr>
+        <tr><td>Personality-dependent</td><td>Rooted in mission and community</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2.3 — Brand Voice &amp; Language System</h2>
+    <p>Greenhouse's voice has six defining traits — at least one must be present in every piece of external communication.</p>
+
+    <table class="data-table">
+      <thead><tr><th>Voice Trait</th><th>What It Means</th><th>What to Avoid</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Boldness</strong></td><td>Conviction without aggression. The gospel is not hedged.</td><td>Timid, hedged, or vague statements</td></tr>
+        <tr><td><strong>Everyday Language</strong></td><td>Clear, non-churchy, accessible. Anyone should understand it.</td><td>Christianese, insider jargon, theological shorthand</td></tr>
+        <tr><td><strong>Empathy</strong></td><td>Creates space for people to be honest about where they are.</td><td>Judgment, assumption, pressure</td></tr>
+        <tr><td><strong>Authenticity</strong></td><td>Doesn't pretend to have it all figured out.</td><td>Polished performance, only showing best foot</td></tr>
+        <tr><td><strong>Cultural Relevancy</strong></td><td>Speaks to the world people actually live in — their Monday mornings.</td><td>Sunday-only language, abstraction, irrelevance</td></tr>
+        <tr><td><strong>Hope &amp; Joy</strong></td><td>Not forced positivity. A deep, resilient joy grounded in God.</td><td>Toxic positivity, performance of happiness</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2.4 — Visual Brand</h2>
+    <p>Design quality is not cosmetic — it signals how seriously the church takes the people it's trying to reach. A well-designed piece communicates: this matters, and you matter.</p>
+    <div class="tag-list">
+      <span class="tag">Photography: Real GH people, real moments</span>
+      <span class="tag">No stock imagery</span>
+      <span class="tag">Consistent templates across all channels</span>
+      <span class="tag">Brand merchandise extends visibility</span>
+    </div>
+
+    <h2>2.5 — Brand Values Mapped to Content</h2>
+    <div class="two-col-3">
+      <div class="info-block"><h3>Belonging</h3><p>Real community moments — microchurch, serving, connection. No stock photography. Lead newsletters with human stories.</p></div>
+      <div class="info-block"><h3>Vibrant Family</h3><p>Kids ministry content, parent testimonials, family spotlights. Kids/Youth pages look like the safest environments in Gainesville.</p></div>
+      <div class="info-block"><h3>Hope &amp; Refuge</h3><p>Mid-week encouragement — actual human sentences, not verse graphics. SEO-optimized posts targeting felt needs.</p></div>
+      <div class="info-block"><h3>Personal Growth</h3><p>Sermon clips addressing real-world issues. Blog opens with a human problem before introducing Scripture.</p></div>
+      <div class="info-block"><h3>Diversity</h3><p>Photography intentionally reflects congregation diversity. Feature voices, not just faces. Homepage must represent the full range of who attends GH.</p></div>
+      <div class="info-block"><h3>Generosity</h3><p>Local and global mission impact content with concrete numbers. Giving page leads with impact stats before the donation ask.</p></div>
+    </div>
+
+    <h2>2.6 — Website Redesign Roadmap</h2>
+    <div class="callout">
+      <p>The homepage is a front porch — its job is to make a stranger want to come inside. The current site communicates to people who already know and love Greenhouse. Redesign principle: <strong>newcomers first.</strong></p>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Phase</th><th>Timeline</th><th>Priority Work</th></tr></thead>
+      <tbody>
+        <tr><td>Phase 1 — Critical</td><td>Months 1–2</td><td>Homepage rebuild, 'I'm New' rewrite, navigation restructure, Google Business Profile optimization</td></tr>
+        <tr><td>Phase 2 — Core Content</td><td>Months 2–4</td><td>Ministry page rewrites, Kids/Youth redesign, Giving page, native form integrations</td></tr>
+        <tr><td>Phase 3 — SEO &amp; Growth</td><td>Months 3–6</td><td>Keyword landing pages, blog SEO structure, schema markup, internal linking</td></tr>
+        <tr><td>Phase 4 — Ongoing</td><td>Month 6+</td><td>Weekly blog posts, quarterly photography, monthly event pages, review collection</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <footer class="page-footer-nav">
+    <a href="section-01.html">&#8592; 01 — Foundation</a>
+    <a href="index.html" class="center-link">&#9632; Overview</a>
+    <a href="section-03.html">03 — Attract &#8594;</a>
+  </footer>
+
+</body>
+</html>
